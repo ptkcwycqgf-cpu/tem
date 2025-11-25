@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Team — Rwan / Yehia / Youssef / Sama / Ahmed</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@2.6.4/dist/email.min.js"></script>
+  <script> (function(){emailjs.init('YOUR_PUBLIC_KEY');})();</script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Team — Rwan / Yehia / Youssef / Sama / Ahmed</h1>
+      <nav><span class="badge">Recipes Project</span></nav>
+    </header>
+
+    <section style="margin-top:20px;" class="form-card">
+      <h2>Register to continue</h2>
+      <p class="label">Please fill your details. Only you will see a simple success message — the admin will receive the full details by email.</p>
+
+      <form id="regForm">
+
+        <!-- FULL NAME ONLY -->
+        <div class="input-row">
+          <div style="flex:1">
+            <div class="label">Full Name</div>
+            <input type="text" id="fullName" required placeholder="e.g. Ali Hassan">
+          </div>
+
+          <div style="flex:1">
+            <div class="label">Gender</div>
+            <select id="gender" required>
+              <option value="">Choose</option>
+              <option>Male</option>
+              <option>Female</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="input-row">
+          <div style="flex:1">
+            <div class="label">Age</div>
+            <input type="number" id="age" required min="5" max="120" placeholder="e.g. 21">
+          </div>
+          <div style="flex:1">
+            <div class="label">Country</div>
+            <input type="text" id="country" required placeholder="e.g. Egypt">
+          </div>
+        </div>
+
+        <div style="display:flex;gap:10px;align-items:center;">
+          <button type="submit" class="submit-btn">Register</button>
+          <button type="button" id="continueBtn" class="submit-btn" style="background:#2563eb;display:none;">Continue to Website</button>
+        </div>
+      </form>
+    </section>
+
+    <footer style="margin-top:18px;">
+      By registering you accept this demo behavior — data will be emailed to the admin.
+    </footer>
+  </div>
+
+  <!-- Modal -->
+  <div id="modal" class="modal" role="dialog" aria-hidden="true">
+    <div class="box">
+      <h3 id="modalTitle">Registration complete</h3>
+      <div id="modalBody"></div>
+      <div style="margin-top:12px;display:flex;gap:10px;justify-content:flex-end;">
+        <button id="closeModal" class="submit-btn" style="background:#334155;">Close</button>
+        <button id="continueFromModal" class="submit-btn" style="background:#2563eb;">Continue to Website</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SERVICE_ID = 'YOUR_SERVICE_ID';
+    const TEMPLATE_ID = 'YOUR_TEMPLATE_ID';
+    const PUBLIC_KEY = 'YOUR_PUBLIC_KEY';
+    const ADMIN_EMAIL = 'yehia20004@icloud.com';
+
+    if (typeof emailjs !== 'undefined' && emailjs.init) {
+      try{ emailjs.init(PUBLIC_KEY); }catch(e){ console.log('init error', e); }
+    }
+
+    const form = document.getElementById('regForm');
+    const modal = document.getElementById('modal');
+    const modalBody = document.getElementById('modalBody');
+    const modalTitle = document.getElementById('modalTitle');
+    const closeModal = document.getElementById('closeModal');
+    const continueFromModal = document.getElementById('continueFromModal');
+
+    function showModal(title, html){
+      modalTitle.textContent = title;
+      modalBody.innerHTML = html;
+      modal.classList.add('show');
+    }
+
+    function hideModal(){ modal.classList.remove('show'); }
+
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+
+      const fullName = document.getElementById('fullName').value.trim();
+      const gender = document.getElementById('gender').value;
+      const age = document.getElementById('age').value;
+      const country = document.getElementById('country').value.trim();
+      const time = new Date().toLocaleString();
+
+      // Show success modal
+      const userHtml = `<p>Welcome <strong>${fullName}</strong>! Your registration was successful.</p>
+                        <p>You will be redirected shortly...</p>`;
+      showModal('Registration complete', userHtml);
+
+      // Auto redirect after 2 seconds
+      setTimeout(() => {
+        window.location.href = 'index_site.html';
+      }, 2000);
+
+      // Email parameters
+      const templateParams = {
+        full_name: fullName,
+        gender,
+        age,
+        country,
+        admin_email: ADMIN_EMAIL,
+        time
+      };
+
+      if(SERVICE_ID !== 'YOUR_SERVICE_ID'){
+        emailjs.send(SERVICE_ID, TEMPLATE_ID, templateParams)
+          .then(res => console.log('Email sent', res))
+          .catch(err => console.error(err));
+      }
+    });
+
+    closeModal.addEventListener('click', hideModal);
+    continueFromModal.addEventListener('click', () => window.location.href='index_site.html');
+  </script>
+</body>
+</html>
